@@ -1,6 +1,6 @@
 # Rishi Gorai
 
-Source for my portfolio at **[rishigorai.com](https://rishigorai.com)**.
+Source for my portfolio at **[www.rishigorai.com](https://www.rishigorai.com)**.
 
 I'm a software engineer and Computer Science student at Rutgers Honors College. I build AI into real products. The site covers my internships and the projects I've built, with a page for each one explaining how it works and the decisions behind it.
 
@@ -48,3 +48,7 @@ npm run dev
 ```
 
 The site runs at http://localhost:5173. Run `npm run build` to build the production version into `dist/`.
+
+## Deploy
+
+Pushes to `main` deploy automatically on Vercel.
