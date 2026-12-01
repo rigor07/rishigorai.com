@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .tile { fill: #1d1a17; }
+    .line { fill: none; stroke: #f4f1ec; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #e8834f; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f4f1ec; }
+      .line { stroke: #1d1a17; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="8" />
+  <!-- The HeartWake line crossing its threshold: the site's signature. -->
+  <path class="line" d="M6 21 C 9 21, 10 12, 13 12 C 15.5 12, 15.5 17, 18 17 C 20.5 17, 21 11, 24 11" />
+  <circle class="dot" cx="24" cy="11" r="2.6" />
+</svg>
