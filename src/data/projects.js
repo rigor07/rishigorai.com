@@ -6,6 +6,7 @@
      stack                           — tools, shown as a plain list
      summary                         — one or two sentences for list rows
      repo                            — optional public repo link
+     live                            — optional link to the running app
      video                           — optional demo (shown only once the files exist)
      sections                        — the body of the project page, in order:
        { label, text: [paragraphs] }
@@ -14,6 +15,56 @@
 */
 
 export const projects = [
+  {
+    slug: "loadout",
+    name: "Loadout",
+    tagline: "A coach’s spreadsheet, turned into an app for the gym",
+    kind: "Web app + iPhone app",
+    origin: "Personal project",
+    stack: ["JavaScript", "Supabase", "PostgreSQL", "Capacitor", "SheetJS", "Vercel"],
+    summary:
+      "A training log for powerlifters and their coaches: import a program from a spreadsheet, log every set, and share it with a client so you both can edit it.",
+    live: "https://loadout-beryl.vercel.app",
+    sections: [
+      {
+        label: "Overview",
+        text: [
+          "Powerlifting coaches usually send programs as spreadsheets, which are hard to use on a phone mid-workout. Loadout imports the sheet and turns it into an app for the gym: today’s session, how to load the bar, and a place to log what actually happened.",
+          "I use it for my own training and to coach a client. We both edit the same program, from a phone or a laptop.",
+        ],
+      },
+      {
+        label: "What’s in it",
+        list: [
+          { title: "Spreadsheet import", detail: "Reads differently laid-out coach sheets (.xlsx or .csv) into weeks, days, exercises, sets, reps, RPE and loads." },
+          { title: "Load maths", detail: "Backdown sets worked out from the top set (80% of top, −10%), rounded to the plates you own, with a plate-loading diagram for any barbell weight." },
+          { title: "Estimated max", detail: "An estimated one-rep max from load, reps and RPE on each top set, tracked across weeks, with a suggested load for upcoming sets." },
+          { title: "Coaching", detail: "Share a program by email. The coach’s Clients view shows each client’s last session, sets done, sets that felt much harder or easier than planned, and new notes." },
+          { title: "Opens on today", detail: "The app works out which week and day you’re on and opens there, so there’s no scrolling to find today’s session." },
+          { title: "iPhone app", detail: "The same code runs as a native iPhone app through Capacitor, with rest-timer notifications and haptics." },
+        ],
+      },
+      {
+        label: "How sync works",
+        flow: [
+          { title: "Log or edit", detail: "Every change saves on the device first, so the app keeps working offline." },
+          { title: "Split into documents", detail: "Each program is stored as a header plus one document per week." },
+          { title: "Three-way merge", detail: "On sync, each document is compared across the account’s copy, the last-synced copy and this device’s copy. Only documents someone else changed are taken." },
+          { title: "Both edits survive", detail: "A coach planning next week and a client logging today never overwrite each other." },
+        ],
+        note: "If both people change the same week at once, the later save wins.",
+      },
+      {
+        label: "Hard parts",
+        list: [
+          { title: "A bug the database caused", detail: "Postgres stores JSON with its keys reordered, so the fingerprints that detect changes never matched and every device kept re-saving its own copy. Hashing a key-sorted form fixed it." },
+          { title: "Security in the database", detail: "Row-level security lets a client read and write only the program shared with them, never the coach’s other data, and stops anyone faking who owns a share. A test suite checks it as a coach, a client, a stranger and a signed-out visitor." },
+          { title: "Testing with two people", detail: "End-to-end tests ran a coach and a client side by side against a local copy of the database. That’s how three bugs that silently lost edits were found." },
+          { title: "No jumping on open", detail: "Safari doesn’t keep your place when the page above you changes, so the app positions itself once, after the fonts load, and holds your place through redraws." },
+        ],
+      },
+    ],
+  },
   {
     slug: "heartwake",
     name: "HeartWake",
@@ -221,7 +272,7 @@ export const projects = [
   },
 ];
 
-export const featuredSlugs = ["dermascan", "calorie-tracker", "heartwake"];
+export const featuredSlugs = ["loadout", "dermascan", "calorie-tracker", "heartwake"];
 
 export function getProject(slug) {
   return projects.find((p) => p.slug === slug);

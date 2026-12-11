@@ -38,6 +38,45 @@ function useText(compact) {
   return compact ? () => null : (props) => <text {...props} />;
 }
 
+/* Loadout: a coach and a client edit one program. It's stored a week at a
+   time, so the coach planning week 4 and the client logging week 3 both
+   keep their changes. */
+function Loadout({ compact }) {
+  const T = useText(compact);
+  const m = arrow("loadout", compact);
+  const weeks = [1, 2, 3, 4];
+  return (
+    <Frame
+      slug="loadout"
+      compact={compact}
+      label="A coach plans week 4 while a client logs week 3 of the same shared program. The program is stored one week at a time and merged per week, so both changes are kept. The client can only see this program."
+    >
+      <rect className="fig-node" x="16" y="40" width="96" height="44" rx="10" />
+      <rect className="fig-node" x="16" y="136" width="96" height="44" rx="10" />
+      <rect className="fig-band" x="168" y="28" width="216" height="164" rx="12" />
+      {weeks.map((w, i) => (
+        <rect
+          key={w}
+          className={w >= 3 ? "fig-node fig-node-accent" : "fig-node"}
+          x={184 + i * 48} y="96" width="40" height="56" rx="6"
+        />
+      ))}
+      <path className="fig-link" d="M112 62 C 240 62, 348 58, 348 92" markerEnd={m} />
+      <path className="fig-link" d="M112 158 C 220 158, 300 180, 300 156" markerEnd={m} />
+
+      <T className="fig-text" x="64" y="60" textAnchor="middle">Coach</T>
+      <T className="fig-note" x="64" y="76" textAnchor="middle">plans week 4</T>
+      <T className="fig-text" x="64" y="156" textAnchor="middle">Client</T>
+      <T className="fig-note" x="64" y="172" textAnchor="middle">logs week 3</T>
+      <T className="fig-note" x="16" y="204">sees only this program</T>
+      <T className="fig-note fig-note-accent" x="276" y="50" textAnchor="middle">merged per week</T>
+      {weeks.map((w, i) => (
+        <T key={w} className="fig-text" x={204 + i * 48} y="129" textAnchor="middle">{"W" + w}</T>
+      ))}
+    </Frame>
+  );
+}
+
 /* HeartWake: heart rate has to stay above the threshold for the whole
    window. A dip resets it; holding it stops the alarm. */
 function HeartWake({ compact }) {
@@ -229,6 +268,7 @@ function SalesAgent({ compact }) {
 }
 
 const figures = {
+  loadout: Loadout,
   heartwake: HeartWake,
   "calorie-tracker": CalorieTracker,
   dermascan: DermaScan,

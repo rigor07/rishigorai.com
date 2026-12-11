@@ -28,6 +28,12 @@ export default function Project({ slug }) {
           <div><dt>Type</dt><dd>{project.kind}</dd></div>
           <div><dt>Context</dt><dd>{project.origin}</dd></div>
           <div><dt>Built with</dt><dd>{project.stack.join(", ")}</dd></div>
+          {project.live && (
+            <div><dt>Try it</dt><dd><Ext href={project.live} className="link-accent">
+                {project.live.replace("https://", "")}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Ext></dd></div>
+          )}
           {project.repo && (
             <div><dt>Code</dt><dd><Ext href={project.repo} className="link-accent">
                 {project.repo.replace("https://", "")}

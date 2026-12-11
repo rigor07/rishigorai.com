@@ -55,9 +55,10 @@ export function Ext({ href, children, className = "" }) {
 }
 
 /* One tag per project. Unfinished work gets a quiet neutral tag; the
-   accent is kept for proof, like code anyone can open. */
+   accent is kept for proof, like an app or code anyone can open. */
 export function ProjectTag({ project, large = false }) {
   const size = large ? " badge-lg" : "";
+  if (project.live) return <span className={`badge badge-good${size}`}>Live</span>;
   if (project.status) return <span className={`badge${size}`}>{project.status}</span>;
   if (project.repo) return <span className={`badge badge-good${size}`}>Public repo</span>;
   return null;
